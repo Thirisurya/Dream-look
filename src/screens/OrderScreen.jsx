@@ -17,6 +17,7 @@ import { toast } from 'react-toastify';
 import { loadRazorpay } from '../utils/loadRazorpay';
 import { motion } from 'framer-motion';
 import { FaMapMarkerAlt, FaCreditCard, FaBox, FaDownload, FaTruck, FaCheckCircle, FaExclamationCircle, FaUserShield } from 'react-icons/fa';
+import { BASE_URL } from '../constants';
 
 const OrderScreen = () => {
     const { id: orderId } = useParams();
@@ -166,7 +167,7 @@ const OrderScreen = () => {
 
     const downloadInvoiceHandler = async () => {
         try {
-            const response = await fetch(`/api/orders/${orderId}/invoice`, {
+            const response = await fetch(`${BASE_URL}/api/orders/${orderId}/invoice`, {
                 headers: {
                     Authorization: `Bearer ${userInfo.token}`,
                 },

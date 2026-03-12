@@ -1,4 +1,4 @@
-import { USERS_URL } from '../constants';
+import { USERS_URL, UPLOAD_URL } from '../constants';
 import { apiSlice } from './apiSlice';
 
 export const userDashboardApiSlice = apiSlice.injectEndpoints({
@@ -25,7 +25,7 @@ export const userDashboardApiSlice = apiSlice.injectEndpoints({
         }),
         uploadAvatar: builder.mutation({
             query: (data) => ({
-                url: '/api/upload',
+                url: UPLOAD_URL,
                 method: 'POST',
                 body: data,
             }),
