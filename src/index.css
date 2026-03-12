@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #F8F9FA;
+    --text-primary: #1C1C1C;
+    --text-secondary: #4b5563;
+    --border-color: #e5e7eb;
+    --card-bg: #ffffff;
+  }
+
+  .dark {
+    --bg-primary: #121212;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --border-color: #374151;
+    --card-bg: #1e1e1e;
+  }
+
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans antialiased transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Common reusable component rules like Zara/Nike UI */
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 font-semibold uppercase tracking-wide hover:bg-accent transition-all duration-300 shadow-sm hover:shadow-md disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-3 font-semibold uppercase tracking-wide hover:bg-primary hover:text-white transition-all duration-300;
+  }
+  
+  .dark .btn-outline {
+    @apply border-white text-white hover:bg-white hover:text-primary;
+  }
+
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-md shadow-sm border border-white/20 dark:bg-black/50 dark:border-white/10;
+  }
+
+  /* Skeleton Loading */
+  .skeleton {
+    @apply animate-pulse bg-gray-300 dark:bg-gray-700 rounded;
+  }
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
